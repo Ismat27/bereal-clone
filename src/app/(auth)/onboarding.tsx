@@ -91,7 +91,7 @@ export default function OnboardingScreen() {
             const { data: existUser } = await supabase
                 .from("profile")
                 .select("id")
-                .eq(username, username)
+                .eq("username", username)
                 .neq("id", user?.id)
                 .single()
 
