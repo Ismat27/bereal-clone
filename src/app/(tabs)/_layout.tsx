@@ -13,11 +13,7 @@ export default function TabsLayout() {
                         <Ionicons color={color} size={size} name={focused ? "home" : "home-outline"} />
                     )
                 }} />
-            <Tabs.Screen name="about" options={{
-                title: "About", tabBarIcon: ({ focused, color, size }) => (
-                    <Ionicons color={color} size={size} name={focused ? "information-circle" : "information-circle-outline"} />
-                )
-            }} />
+
             <Tabs.Screen name="profile" options={{
                 title: "Profile", tabBarIcon: ({ focused, color, size }) => (
                     <Ionicons color={color} size={size} name={focused ? "person" : "person-outline"} />
