@@ -1,34 +1,51 @@
-import { Stack, useRouter } from "expo-router";
+import { Stack, useRouter, useSegments } from "expo-router";
 import { useEffect } from "react";
-import { AuthProvider } from "../context/AuthContext";
+import { AuthProvider, useAuth } from "../context/AuthContext";
+
+
+function RouteGuard() {
+  const { user } = useAuth()
+
+  const router = useRouter()
+  const segments = useSegments()
+
+  const isInAuthGroup = segments[0] == "(auth)";
+  const isInTabGroup = segments[0] == "(tabs)"
+
+  useEffect(() => {
+    if (!user) {
+      if (!isInAuthGroup) {
+        router.replace("/(auth)/login")
+      }
+    } else {
+      if (!isInTabGroup) {
+        router.replace("/(tabs)")
+      }
+    }
+  }, [user, router, isInAuthGroup, isInTabGroup])
+
+
+
+  return (
+    <Stack
+      screenOptions={{
+        headerStyle: { backgroundColor: "cornflowerblue" },
+        headerTintColor: "white",
+        animation: "slide_from_right",
+        headerShown: false
+      }}
+    >
+      <Stack.Screen name="(tabs)" />
+      <Stack.Screen name="(auth)" />
+    </Stack>
+  );
+}
 
 export default function RootLayout() {
 
-  let isAuth = false
-  let route = useRouter()
-
-  useEffect(() => {
-    if (!isAuth) {
-      route.replace("/(auth)/login")
-    } else {
-      route.replace("/(tabs)")
-    }
-  }, [])
-
   return (
     <AuthProvider>
-      <Stack
-        screenOptions={{
-          headerStyle: { backgroundColor: "cornflowerblue" },
-          headerTintColor: "white",
-          animation: "slide_from_right",
-          headerShown: false
-        }}
-      >
-        <Stack.Screen name="(tabs)" />
-        <Stack.Screen name="(auth)" />
-        {/* <Stack.Screen name="about" options={{ title: "About" }} /> */}
-      </Stack>
+      <RouteGuard />
     </AuthProvider>
   );
 }

@@ -1,5 +1,5 @@
 import { supabase } from "@/lib/supabase/client";
-import { createContext, ReactNode, useContext, useState } from "react";
+import { createContext, ReactNode, useContext, useEffect, useState } from "react";
 
 export interface User {
     id: string;
@@ -99,6 +99,25 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
             return null
         }
     }
+
+    const checkSession = async () => {
+        try {
+            const { data: { session } } = await supabase.auth.getSession()
+            if (session?.user) {
+                const profile = await fetchUserProfile(session.user.id)
+                setUser(profile)
+            } else {
+                setUser(null)
+            }
+        } catch (error) {
+            console.error("Error checking session", error)
+            setUser(null)
+        }
+    }
+
+    useEffect(() => {
+        checkSession()
+    }, [])
 
     return (
         <AuthContext.Provider value={{ user: user, signUp: signUp, updateUser: updateUser, signIn: signIn }}>
