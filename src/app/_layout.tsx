@@ -1,10 +1,11 @@
 import { Stack, useRouter, useSegments } from "expo-router";
 import { useEffect } from "react";
+import { ActivityIndicator, View } from "react-native";
 import { AuthProvider, useAuth } from "../context/AuthContext";
 
 
 function RouteGuard() {
-  const { user } = useAuth()
+  const { user, isLoading } = useAuth()
 
   const router = useRouter()
   const segments = useSegments()
@@ -13,6 +14,7 @@ function RouteGuard() {
   const isInTabGroup = segments[0] == "(tabs)"
 
   useEffect(() => {
+    if (isLoading) return;
     if (!user) {
       if (!isInAuthGroup) {
         router.replace("/(auth)/login")
@@ -24,6 +26,14 @@ function RouteGuard() {
     }
   }, [user, router, isInAuthGroup, isInTabGroup])
 
+
+  if (isLoading) {
+    return (
+      <View style={{ flex: 1, justifyContent: "center", alignItems: "center", backgroundColor: "white" }}>
+        <ActivityIndicator size="large" color="#000000" />
+      </View>
+    )
+  }
 
 
   return (

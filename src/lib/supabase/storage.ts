@@ -24,7 +24,7 @@ export const uploadProfileImage = async (userId: string, imageUri: string) => {
         }
 
         const { data: urlData } = supabase.storage.from("profile").getPublicUrl(fileName)
-        return urlData.publicUrl
+        return `${urlData.publicUrl}?t=${Date.now()}`;
 
 
     } catch (error: any) {

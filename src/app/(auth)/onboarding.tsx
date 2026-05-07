@@ -142,7 +142,7 @@ export default function OnboardingScreen() {
                     <TouchableOpacity style={styles.imageConntainer} onPress={showImagePicker}>
                         {
                             profileImage ? (
-                                <Image source={{ uri: profileImage }} style={styles.profileImage} />
+                                <Image source={{ uri: profileImage }} style={styles.profileImage} cachePolicy={"none"} />
                             ) :
                                 (
                                     <View style={styles.placeholderImage}>
